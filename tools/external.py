@@ -1,4 +1,4 @@
-"""Score only committed, independently supplied single-claim examples."""
+"""Score only committed, supplemental single-claim examples."""
 import hashlib
 import json
 from pathlib import Path
@@ -59,7 +59,7 @@ def git(*args):
 def main():
     data = ROOT / "cases/external.json"
     if not data.exists():
-        sys.exit("NOT RUN: awaiting independently authored cases/external.json")
+        sys.exit("NOT RUN: awaiting cases/external.json")
     if git("status", "--porcelain", "--", "grounded", "cases", "tools/external.py"):
         sys.exit("Commit the inputs and scorer before running the external evaluation.")
     rows = json.loads(data.read_text(encoding="utf8"))
