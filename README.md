@@ -17,6 +17,8 @@ pytest
 
 [Three examples](examples/) · [Entry function](grounded/aggregate.py) · [Judge](grounded/judge.py) · [Evaluator](grounded/evaluate.py) · [First run](docs/first.txt)
 
+Each case pairs a policy with an answer that can contain multiple claims. Development has 40 cases (42 claims) and held-out has 37 cases (38 claims). The table scores individual claims.
+
 The same author wrote the rules and the examples. The held-out set shares templates and policies with development. The result measures narrow behavior on these fixtures.
 
 ## Core examples
@@ -41,7 +43,7 @@ policy + answer → split → extract → retrieve → judge → aggregate → r
 ## What was frozen
 The [protocol](docs/protocol.md), labels and four-output [baseline](grounded/baseline.py) were committed at f423abd before the engine. It cannot predict contradictions or abstain, so zero contradiction recall follows by construction. Its overlap thresholds are 0.8 and 0.5, with zero overlap off topic. Both classifiers use identical splits.
 
-I used 40 development cases and froze the rules at **dcff9ad6767f36547a9dcd726306bc9936e4e90d**. I authored and saw the 37 held-out cases before implementation. I ran the first scored evaluation after committing the ten adversarial probes at a2b5672. No rule changes followed. Replays verify the saved result. A future rule change makes this split contaminated and subsequent results dev-tuned. Git records content and sequence, not proof of unseen data.
+I froze the rules at **dcff9ad6767f36547a9dcd726306bc9936e4e90d**. I saw the held-out cases before implementation. I ran the first scored evaluation after committing the ten adversarial probes at a2b5672. No rule changes followed. Replays verify the saved result. A future rule change makes this split contaminated and subsequent results dev-tuned. Git records content and sequence, not proof of unseen data.
 
 ```sh
 git log --reverse --oneline
@@ -51,7 +53,9 @@ git diff dcff9ad HEAD -- grounded ':!grounded/server.py'
 ```
 Expected blob 10938ec737bfa04656ba1a3839c42e6c51c8bfe6 and two empty diffs. [Freeze record](docs/freeze.txt)
 
-The evaluator pairs ordered verdicts by position and counts surplus or missing claims as errors. Matrix columns follow row order, A means UNCERTAIN and the dash means absent. Each abstention on a true contradiction is a miss. Abstentions use all predictions as denominator. False support uses non-supported gold claims. Macro F1 averages six classes, assigning zero to undefined classes. The one held-out error was “Gift cards may be refundable.” I labeled it uncertain. The gold label treats may as a hedge. The checker flags the polarity conflict.
+The evaluator pairs ordered verdicts by position and counts surplus or missing claims as errors. Matrix columns follow row order, A means UNCERTAIN and the dash means absent. Each abstention on a true contradiction is a miss. Abstentions use all predictions as denominator. False support uses non-supported gold claims. Macro F1 averages six classes, assigning zero to undefined classes.
+
+The `UNCERTAIN` gold label for “Gift cards may be refundable” is debatable. “May” can signal uncertainty or suggest an exception to the policy’s explicit exclusion. I kept the label unchanged after evaluation to preserve the original held-out score.
 
 ## Where it gets it wrong
 The adversarial run caught 3/4 contradictions (75.0%). Six inputs fooled the rules.
@@ -79,6 +83,9 @@ Generated probes take individual supported claims, append an unrelated sentence 
 - `counts` maps the six verdict names in the matrices to integers. `score` is (supported + half partial) / claim count, rounded to four decimal places or null for no claims. `unsafe` means at least one contradiction.
 - `omissions[]` contains text, span and priority. Untouched numeric or negative clauses rank 2, other detected conditions and requirements rank 1. Evidence selection counts as a touch even for a rejected claim. Relevance to a customer's question is unknown.
 
+## Limitations
+On a legacy Windows cp1252 console, default text output exits with code 2 and a misleading usage message if the output contains characters outside cp1252. Both `--json` and UTF-8 consoles work for these characters.
+
 ## Local UI
 Run `python -m grounded serve` and open http://127.0.0.1:8765/. The server accepts JSON requests up to 100000 bytes. For the optional screenshot check, use Chrome and Python Playwright with `python docs/browser.py`. The check exercises three viewport/theme combinations and captures console errors. Full accessibility conformance has not been audited.
 
@@ -86,11 +93,11 @@ Run `python -m grounded serve` and open http://127.0.0.1:8765/. The server accep
 
 <img src="docs/light.png" width="440" alt="Light policy review"><img src="docs/dark.png" width="440" alt="Dark policy review"><img src="docs/mobile.png" width="210" alt="Mobile review">
 
-## How I used Astra
-The brief called the assistant Astra. Codex proposed a staged build with 24 held-out cases. I pushed back on sample size, abstention scoring, baseline integrity, circular synonym tests and evidence for the freeze. I required at least five gold claims per verdict and ten contradictions, raw denominators and a separate adversarial report. Codex generated the code, fixtures, tests and documentation and ran the checks. The resulting split has 38 claims with 12 contradictions. The authoring process limits independence.
+## How I used Codex
+I used Claude to draft the brief and review the output. Codex proposed a staged build. I pushed back on sample size, abstention scoring, baseline integrity, circular synonym tests and evidence for the freeze. I required at least five gold claims per verdict, at least ten contradictions, raw denominators and a separate adversarial report. Codex generated the code, fixtures, tests and documentation and ran the checks.
 
 ## Verification
-[GitHub Actions](.github/workflows/ci.yml) defines a push and pull-request check. The transcript below is from a fresh local clone of dd2b08c on Python 3.11.15. Hosted CI was unverified at capture time.
+I ran all three commands in a fresh local clone of `2a29d10ccdf3ca7c7a71568fbb26d1ddd381e87a` on Python 3.11.15. Each exit code follows its command’s output. [GitHub Actions](.github/workflows/ci.yml) defines the hosted checks. This transcript covers local verification only.
 
 <details><summary>Raw output of all three commands</summary>
 
@@ -107,6 +114,7 @@ Untouched: Returns are allowed within 30 days if unused
 Untouched: Refunds take 5-7 business days
 Untouched: Processing costs $10
 Untouched: Receipts are required
+exit 0
 $ python -m grounded eval
 dev baseline
 gold/pred     S  C  P  U  O  A  -   precision        recall
@@ -198,9 +206,11 @@ Damage from water is covered. | CONTRADICTED -> PARTIAL
 Delivery takes 3 days on Mars. | UNSUPPORTED -> PARTIAL
 Repairs are free if already registered. | SUPPORTED -> UNCERTAIN
 Online services may cancel members. | UNSUPPORTED -> PARTIAL
+exit 0
 $ pytest
-..............................................................x.x..x.xxx [ 76%]
-xxxxxxxxxxx...........                                                   [100%]
-77 passed, 17 xfailed in 3.65s
+..............................................................x.x..x.xxx [ 75%]
+xxxxxxxxxxx............                                                  [100%]
+78 passed, 17 xfailed in 3.63s
+exit 0
 ```
 </details>
