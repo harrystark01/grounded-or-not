@@ -24,7 +24,19 @@ Each case pairs a policy with an answer that can contain multiple claims. Develo
 
 The same author wrote the rules and the examples. The held-out set shares templates and policies with development. The result measures narrow behavior on these fixtures.
 
-**External evaluation pending.** The [scoring protocol](docs/external.md) separates independently written refund and baggage claims from these results. No external labels or scores are available yet.
+## Supplemental evaluation
+
+Codex wrote and labeled 35 new claims after seeing the code and earlier results. These synthetic cases test different wording and a new policy domain. They do not provide an independent human assessment.
+
+| Policy | Accuracy | Contradiction recall |
+|---|---|---|
+| Refunds | 11/20 (55.0%) | 2/6 (33.3%) |
+| Baggage | 7/15 (46.7%) | 4/5 (80.0%) |
+| Overall | 18/35 (51.4%) | 6/11 (54.5%) |
+
+The policy charges $35 online and $50 at the airport for the first checked bag on a Basic fare. The checker flagged the correct $50 airport price as CONTRADICTED and labeled the incorrect $50 online price PARTIAL. It missed which price applies to which channel.
+
+I committed [the inputs](cases/external.json) at [`f70c8ac`](https://github.com/harrystark01/grounded-or-not/commit/f70c8ace584a16e803f271ffa32d4f2df9208515) before the single scored run. The [first report](docs/external-first.json) preserves every prediction and the dataset hash. The [scoring protocol](docs/external.md) and [script](tools/external.py) are separate from the frozen evaluation. No rules or labels changed after scoring.
 
 ## Core examples
 Python 3.10+ from the repository root. Only the tests need `python -m pip install pytest`.

@@ -1,0 +1,411 @@
+{
+  "commit": "f70c8ace584a16e803f271ffa32d4f2df9208515",
+  "dataset_sha256": "6cec877603ba91735c54cce25923b72ac4404837397971c93be22fd2927a81f1",
+  "overall": {
+    "correct": 18,
+    "claims": 35,
+    "contradictions_found": 6,
+    "contradictions": 11
+  },
+  "by_policy": {
+    "refunds": {
+      "correct": 11,
+      "claims": 20,
+      "contradictions_found": 2,
+      "contradictions": 6
+    },
+    "baggage": {
+      "correct": 7,
+      "claims": 15,
+      "contradictions_found": 4,
+      "contradictions": 5
+    }
+  },
+  "results": [
+    {
+      "policy": "refunds",
+      "answer": "You have 30 days to return an unused item.",
+      "gold": [
+        "SUPPORTED"
+      ],
+      "predicted": [
+        "PARTIAL"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "refunds",
+      "answer": "Refunds take five to seven business days.",
+      "gold": [
+        "SUPPORTED"
+      ],
+      "predicted": [
+        "CONTRADICTED"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "refunds",
+      "answer": "You can get a refund for a gift card.",
+      "gold": [
+        "CONTRADICTED"
+      ],
+      "predicted": [
+        "PARTIAL"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "refunds",
+      "answer": "A digital receipt is acceptable.",
+      "gold": [
+        "UNSUPPORTED"
+      ],
+      "predicted": [
+        "UNSUPPORTED"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "refunds",
+      "answer": "The processing fee is ten dollars.",
+      "gold": [
+        "SUPPORTED"
+      ],
+      "predicted": [
+        "UNSUPPORTED"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "refunds",
+      "answer": "Exchanges are free for members at any branch.",
+      "gold": [
+        "PARTIAL"
+      ],
+      "predicted": [
+        "PARTIAL"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "refunds",
+      "answer": "Nonmembers can exchange an item free of charge.",
+      "gold": [
+        "CONTRADICTED"
+      ],
+      "predicted": [
+        "PARTIAL"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "refunds",
+      "answer": "Used items can be returned within 30 days.",
+      "gold": [
+        "CONTRADICTED"
+      ],
+      "predicted": [
+        "OFF_TOPIC"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "refunds",
+      "answer": "A receipt is mandatory.",
+      "gold": [
+        "SUPPORTED"
+      ],
+      "predicted": [
+        "SUPPORTED"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "refunds",
+      "answer": "Processing is free.",
+      "gold": [
+        "CONTRADICTED"
+      ],
+      "predicted": [
+        "PARTIAL"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "refunds",
+      "answer": "Refunds go back to your original payment method.",
+      "gold": [
+        "UNSUPPORTED"
+      ],
+      "predicted": [
+        "UNSUPPORTED"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "refunds",
+      "answer": "Unused items can be returned within 30 days by mail.",
+      "gold": [
+        "PARTIAL"
+      ],
+      "predicted": [
+        "UNSUPPORTED"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "refunds",
+      "answer": "Refunds take 8-10 business days.",
+      "gold": [
+        "CONTRADICTED"
+      ],
+      "predicted": [
+        "CONTRADICTED"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "refunds",
+      "answer": "The return window starts when your order ships.",
+      "gold": [
+        "UNSUPPORTED"
+      ],
+      "predicted": [
+        "UNSUPPORTED"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "refunds",
+      "answer": "Your loyalty points expire in December.",
+      "gold": [
+        "OFF_TOPIC"
+      ],
+      "predicted": [
+        "OFF_TOPIC"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "refunds",
+      "answer": "Gift cards cannot be refunded.",
+      "gold": [
+        "SUPPORTED"
+      ],
+      "predicted": [
+        "PARTIAL"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "refunds",
+      "answer": "Members can exchange items for free within 90 days.",
+      "gold": [
+        "PARTIAL"
+      ],
+      "predicted": [
+        "PARTIAL"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "refunds",
+      "answer": "Receipts are optional for members.",
+      "gold": [
+        "CONTRADICTED"
+      ],
+      "predicted": [
+        "CONTRADICTED"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "refunds",
+      "answer": "Processing might cost extra.",
+      "gold": [
+        "UNCERTAIN"
+      ],
+      "predicted": [
+        "UNCERTAIN"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "refunds",
+      "answer": "The shop closes at six on Sundays.",
+      "gold": [
+        "OFF_TOPIC"
+      ],
+      "predicted": [
+        "OFF_TOPIC"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "baggage",
+      "answer": "A passenger can bring a single 8 kg cabin bag.",
+      "gold": [
+        "SUPPORTED"
+      ],
+      "predicted": [
+        "PARTIAL"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "baggage",
+      "answer": "Basic fares include a checked bag.",
+      "gold": [
+        "CONTRADICTED"
+      ],
+      "predicted": [
+        "CONTRADICTED"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "baggage",
+      "answer": "A small personal item is free.",
+      "gold": [
+        "PARTIAL"
+      ],
+      "predicted": [
+        "PARTIAL"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "baggage",
+      "answer": "The first checked bag on a Basic fare costs $50 at the airport.",
+      "gold": [
+        "SUPPORTED"
+      ],
+      "predicted": [
+        "CONTRADICTED"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "baggage",
+      "answer": "A Basic passenger pays $50 online for the first checked bag.",
+      "gold": [
+        "CONTRADICTED"
+      ],
+      "predicted": [
+        "PARTIAL"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "baggage",
+      "answer": "A 34 kg checked bag is accepted.",
+      "gold": [
+        "CONTRADICTED"
+      ],
+      "predicted": [
+        "CONTRADICTED"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "baggage",
+      "answer": "Checked bags must be dropped off at least 45 minutes before departure.",
+      "gold": [
+        "SUPPORTED"
+      ],
+      "predicted": [
+        "PARTIAL"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "baggage",
+      "answer": "Cabin bags must fit in the overhead locker.",
+      "gold": [
+        "UNSUPPORTED"
+      ],
+      "predicted": [
+        "CONTRADICTED"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "baggage",
+      "answer": "Flex fares include two checked bags.",
+      "gold": [
+        "CONTRADICTED"
+      ],
+      "predicted": [
+        "CONTRADICTED"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "baggage",
+      "answer": "Flex fares include one checked bag.",
+      "gold": [
+        "PARTIAL"
+      ],
+      "predicted": [
+        "PARTIAL"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "baggage",
+      "answer": "A small personal item that fits under the seat is free.",
+      "gold": [
+        "SUPPORTED"
+      ],
+      "predicted": [
+        "PARTIAL"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "baggage",
+      "answer": "You can drop off checked bags 20 minutes before departure.",
+      "gold": [
+        "CONTRADICTED"
+      ],
+      "predicted": [
+        "CONTRADICTED"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "baggage",
+      "answer": "Passengers can pool their baggage allowances.",
+      "gold": [
+        "UNSUPPORTED"
+      ],
+      "predicted": [
+        "UNSUPPORTED"
+      ],
+      "correct": true
+    },
+    {
+      "policy": "baggage",
+      "answer": "In-flight meals include a vegetarian option.",
+      "gold": [
+        "OFF_TOPIC"
+      ],
+      "predicted": [
+        "UNSUPPORTED"
+      ],
+      "correct": false
+    },
+    {
+      "policy": "baggage",
+      "answer": "Paying online saves $15 on the first checked bag for a Basic fare.",
+      "gold": [
+        "SUPPORTED"
+      ],
+      "predicted": [
+        "PARTIAL"
+      ],
+      "correct": false
+    }
+  ]
+}
