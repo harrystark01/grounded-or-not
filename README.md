@@ -132,9 +132,9 @@ In Results, select **All**, **Contradicted** or **Unsupported**. The score and c
 I used Claude to draft the brief and review the output. Codex proposed a staged build. I pushed back on sample size, abstention scoring, baseline integrity, circular synonym tests and evidence for the freeze. I required at least five gold claims per verdict, at least ten contradictions, raw denominators and a separate adversarial report. Codex generated the code, fixtures, tests and documentation and ran the checks.
 
 ## Verification
-The transcript below comes from a fresh GitHub clone of [`0b56f22`](https://github.com/harrystark01/grounded-or-not/commit/0b56f22317a085bc37560a4556a8f46c25d00c6d) using Python 3.11.15. This revision includes the external scorer, CI freeze check and interval report. The transcript covers the three core commands only. Each command’s exit code follows its output.
+The transcript below comes from a fresh GitHub clone of [`0bec290`](https://github.com/harrystark01/grounded-or-not/commit/0bec290f9b264e30ddd3a8f23d5280ba56cb3c58) using Python 3.11.15. This revision includes the supplemental results, sticky summary and verdict filters. The transcript covers the three core commands only. Each command’s exit code follows its output.
 
-[Compare the tested revision with the current branch](https://github.com/harrystark01/grounded-or-not/compare/0b56f22...main) or [see the latest CI runs on `main`](https://github.com/harrystark01/grounded-or-not/actions/workflows/ci.yml?query=branch%3Amain).
+[Compare the tested revision with the current branch](https://github.com/harrystark01/grounded-or-not/compare/0bec290...main) or [see the latest CI runs on `main`](https://github.com/harrystark01/grounded-or-not/actions/workflows/ci.yml?query=branch%3Amain).
 
 <details><summary>Raw output of all three commands</summary>
 
@@ -247,7 +247,7 @@ exit 0
 $ pytest
 ..............................................................x.x..x.xxx [ 75%]
 xxxxxxxxxxx............                                                  [100%]
-78 passed, 17 xfailed in 7.30s
+78 passed, 17 xfailed in 1.47s
 exit 0
 ```
 </details>
