@@ -1,4 +1,5 @@
 # Grounded or Not
+[![Verify](https://github.com/harrystark01/grounded-or-not/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/harrystark01/grounded-or-not/actions/workflows/ci.yml)
 Checks individual answer claims against a policy and returns evidence, reasons and heuristic confidence values.
 ```sh
 python -m grounded check policy.txt answer.txt
@@ -97,7 +98,7 @@ Run `python -m grounded serve` and open http://127.0.0.1:8765/. The server accep
 I used Claude to draft the brief and review the output. Codex proposed a staged build. I pushed back on sample size, abstention scoring, baseline integrity, circular synonym tests and evidence for the freeze. I required at least five gold claims per verdict, at least ten contradictions, raw denominators and a separate adversarial report. Codex generated the code, fixtures, tests and documentation and ran the checks.
 
 ## Verification
-I ran all three commands in a fresh local clone of `2a29d10ccdf3ca7c7a71568fbb26d1ddd381e87a` on Python 3.11.15. Each exit code follows its command’s output. [GitHub Actions](.github/workflows/ci.yml) defines the hosted checks. This transcript covers local verification only.
+I cloned [the public repository](https://github.com/harrystark01/grounded-or-not) into an empty directory and ran all three commands at [`273b5b1`](https://github.com/harrystark01/grounded-or-not/commit/273b5b1fbaf5f5a6240114eba80777a14f4eae10) with Python 3.11.15. Each command’s exit code follows its output.
 
 <details><summary>Raw output of all three commands</summary>
 
@@ -210,7 +211,7 @@ exit 0
 $ pytest
 ..............................................................x.x..x.xxx [ 75%]
 xxxxxxxxxxx............                                                  [100%]
-78 passed, 17 xfailed in 3.63s
+78 passed, 17 xfailed in 3.14s
 exit 0
 ```
 </details>
