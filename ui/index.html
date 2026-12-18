@@ -12,6 +12,34 @@ nav,.line,summary,.flex{display:flex;align-items:center;gap:8px}
 nav,.line{justify-content:space-between}
 nav{height:56px;font-weight:600}
 nav b{opacity:0;transition:.2s}
+header.compact{box-shadow:0 1px var(--line)}
+header.compact .brand,header.compact #mini{display:none}
+#summaryBar:not([hidden]){display:flex;align-items:center;gap:12px;font-size:14px}
+#scoreText{color:var(--link);white-space:nowrap;font-variant-numeric:tabular-nums}
+#riskText{font-size:13px;padding:4px 10px;border-radius:20px}
+#riskText.risk{background:#b61c1c;color:white}
+#filters:not([hidden]){position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:2;display:flex;align-items:center;gap:8px;padding:8px 0;background:var(--bg);flex-wrap:wrap}
+#filters button{border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:14px;display:flex;align-items:center;gap:8px}
+#filters button[aria-pressed=true]{color:white;background:#0055b7;box-shadow:none}
+#filters span{font-variant-numeric:tabular-nums;background:color-mix(in srgb,currentColor 12%,transparent);border-radius:20px;min-width:22px;padding:0 5px}
+#filters small{margin-left:auto}
+#list{margin-top:4px}
+summary,button,textarea{scroll-margin-top:calc(132px + env(safe-area-inset-top))}
+@media(max-width:610px){
+ #mini,#filters small{display:none}
+ #filters:not([hidden]){gap:4px}
+ #filters button{font-size:13px;gap:4px;padding:0 8px;justify-content:center;flex:auto}
+ #filters span{min-width:16px;padding:0 3px}
+ #summaryBar:not([hidden]){gap:8px;flex-wrap:wrap}
+ #riskText{padding:3px 6px;font-size:12px}
+ #theme{padding:0 4px;white-space:nowrap;font-size:14px}
+}
+@media(max-width:359px){
+ #filters button{font-size:12px;padding:0 5px;gap:2px}
+ #filters span{padding:0 2px;min-width:12px}
+ #summaryBar:not([hidden]){gap:4px;font-size:12px}
+}
+@media(max-height:460px){#filters:not([hidden]){position:static}}
 small,.sub{font-size:14px;color:var(--dim)}
 .logo{background:var(--blue);color:#071425;border-radius:10px;padding:2px 8px;font-size:20px}
 h1{font-size:clamp(32px,5vw,44px);letter-spacing:-1.6px;margin:8px 0 0;line-height:1.2}
@@ -40,7 +68,7 @@ u{text-decoration:underline 2px #ff3b30;text-underline-offset:3px}
 #counts{flex:1;display:flex;flex-wrap:wrap;gap:8px;min-width:160px}
 .pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;padding:5px 10px;border-radius:24px;font-weight:600}
 .warn{width:100%;padding:12px 16px;background:#b61c1c;color:white;border-radius:12px;font-weight:600}
-.tabs{display:flex;background:var(--line);border-radius:14px;padding:4px;margin:16px 0}
+.tabs{display:flex;background:var(--line);border-radius:14px;padding:4px;margin:16px 0 4px}
 .tabs button{flex:1;color:var(--ink);padding:0 4px;font-size:15px}
 .tabs [aria-pressed=true]{background:var(--card);border-radius:11px;box-shadow:0 1px 5px #0001}
 details+details{border-top:1px solid var(--line)}
@@ -60,11 +88,11 @@ main{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
 @media(min-width:740px){.grid{grid-template-columns:1fr 1fr}article{min-width:0}#counts{justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<header><nav><span class="flex"><span class="logo" aria-hidden="true">✓</span> Policy review</span><b id="mini">Grounded or Not</b><button id="theme">Dark mode</button></nav></header>
+<header><nav><span class="flex brand"><span class="logo" aria-hidden="true">✓</span> Policy review</span><b id="mini">Grounded or Not</b><div id="summaryBar" hidden><strong id="scoreText"></strong><span id="riskText"></span></div><button id="theme">Dark mode</button></nav></header>
 <main><h1>Grounded or Not</h1><p class="sub">Compare each claim with the policy. All checks run locally.</p>
 <div class="examples" id="samples"></div><div class="grid" id="inputs"></div>
 <button id="check">Check answer</button>
-<div id="output" hidden><section id="stats"></section><div class="tabs" id="tabs"></div><section id="list"></section></div>
+<div id="output" hidden><section id="stats"></section><div class="tabs" id="tabs"></div><div id="filters" role="group" aria-label="Filter claims" hidden></div><section id="list" aria-label="Review details"></section></div>
 <div id="live" role="status"></div></main><div role="status" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id)
@@ -75,16 +103,42 @@ const media=matchMedia('(prefers-color-scheme: dark)')
 function theme(dark){document.documentElement.classList.toggle('dark',dark);$('theme').textContent=dark?'Light mode':'Dark mode'}
 theme(media.matches);media.onchange=e=>theme(e.matches)
 $('theme').onclick=()=>theme(!document.documentElement.classList.contains('dark'))
-onscroll=()=>$('mini').style.opacity=scrollY>100&&innerWidth>540?1:0
+
 const examples=[
- ['Returns','Returns are allowed within 30 days if unused.\nRefunds take 5-7 business days.\nGift cards are not refundable.\nReceipts are required.','Refunds take 5-7 business days. Gift cards are refundable. Returns are allowed within 30 days.'],
+ ['Returns','Returns are allowed within 30 days if unused.\nRefunds take 5-7 business days.\nGift cards are not refundable.\nReceipts are required.','Refunds take 5-7 business days. Gift cards are refundable. Returns are allowed within 30 days. Refunds include postage.'],
  ['Shipping','Delivery takes 3 days. Tracking is included. Express shipping costs $12.','Delivery takes 5 days. Tracking is included.'],
  ['Membership','Trials last two weeks. Members may cancel online.','Trials last 14 days. Members earn points.']]
 const colors={SUPPORTED:['✓','#34c759'],PARTIAL:['◐','#ff9500'],CONTRADICTED:['×','#ff3b30'],UNSUPPORTED:['!','#ffcc00'],OFF_TOPIC:['–','#8e8e93'],UNCERTAIN:['?','#8e8e93']}
 const ids=['policy','answer']
-let data,version=0,tab=0
+let data,version=0,tab=0,filter='ALL'
+const header=document.querySelector('header')
+function updateHeader(){
+ const compact=Boolean(data && !$('output').hidden && $('stats').getBoundingClientRect().bottom<=header.offsetHeight)
+ header.classList.toggle('compact',compact)
+ $('summaryBar').hidden=!compact
+ $('mini').style.opacity=scrollY>100?1:0
+}
+addEventListener('scroll',updateHeader,{passive:true})
+addEventListener('resize',updateHeader)
+const options=[['ALL','All'],['CONTRADICTED','Contradicted'],['UNSUPPORTED','Unsupported']]
+for(const [value,label] of options){
+ const button=add($('filters'),'button',label)
+ button.dataset.verdict=value
+ button.setAttribute('aria-controls','list')
+ add(button,'span')
+ button.onclick=()=>{
+  filter=value
+  show()
+  if($('tabs').getBoundingClientRect().bottom<header.offsetHeight){
+   scrollBy(0,$('tabs').getBoundingClientRect().bottom-header.offsetHeight)
+  }
+  $('live').textContent=label+' filter. '+$('list').querySelectorAll('details').length+' of '+data.claims.length+' claims shown.'
+ }
+}
+const visibleCount=add($('filters'),'small')
 function invalidate(){
  version++;data=null;$('output').hidden=true;$('live').textContent=''
+ updateHeader()
  for(const b of $('samples').children)b.ariaPressed='false'
  paint()
 }
@@ -126,6 +180,8 @@ function pill(el,v,n=''){
 function facts(f){return f?f.quantities.map(q=>q.slice(1).join(' ').trim()).concat(f.negative.map(x=>'not '+x),f.modes,f.condition).filter(Boolean).join(', ')||f.terms.join(' '):'No match'}
 function show(){
  const list=$('list');list.replaceChildren()
+ $('filters').hidden=tab!==0
+ paint()
  Array.from($('tabs').children).forEach((b,i)=>b.ariaPressed=String(i===tab))
  if(tab===2){
  const json=JSON.stringify(data,null,2)
@@ -139,8 +195,15 @@ function show(){
  for(const o of data.omissions)add(list,'blockquote',o.text)
  return
  }
- if(!data.claims.length)add(list,'p','No claims detected.')
- for(const r of data.claims){
+ const visible=filter==='ALL'?data.claims:data.claims.filter(r=>r.verdict===filter)
+ for(const b of $('filters').querySelectorAll('button')){
+  const value=b.dataset.verdict
+  b.ariaPressed=String(filter===value)
+  b.querySelector('span').textContent=value==='ALL'?data.claims.length:data.counts[value]
+ }
+ visibleCount.textContent='Showing '+visible.length+' of '+data.claims.length
+ if(!visible.length)add(list,'p',filter==='ALL'?'No claims detected.':'No '+filter.toLowerCase()+' claims.','sub')
+ for(const r of visible){
  const row=add(list,'details'),head=add(row,'summary')
  pill(head,r.verdict);add(head,'span',r.claim)
  const body=add(row,'div','','detail')
@@ -153,6 +216,7 @@ function show(){
 }
 for(const [i,t] of ['Results','Omissions','JSON'].entries())add($('tabs'),'button',t).onclick=()=>{tab=i;show()}
 async function check(){
+ data=null;filter='ALL';$('filters').hidden=true;updateHeader()
  const token=++version,stats=$('stats');$('output').hidden=false;stats.replaceChildren();stats.className='busy';$('list').replaceChildren();$('tabs').style.visibility='hidden'
  try{
  const response=await fetch('/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({policy:$('policy').value,answer:$('answer').value})})
@@ -166,7 +230,11 @@ async function check(){
  for(const [v,n] of Object.entries(data.counts))if(n)pill(counts,v,' · '+n)
  if(data.unsafe)add(stats,'div','Review required — the answer contradicts the policy.','warn')
  $('live').textContent=stats.innerText;$('live').style.cssText='position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden'
- tab=0;show();paint()
+ $('scoreText').textContent=ring.innerText+' grounded'
+ const conflicts=data.counts.CONTRADICTED
+ $('riskText').classList.toggle('risk',data.unsafe)
+ $('riskText').textContent=conflicts?conflicts+' contradicted':data.claims.length+' claims'
+ tab=0;show();updateHeader()
  }catch{if(token===version){$('output').hidden=true;$('live').style.cssText='';$('live').textContent='Check failed. Verify the local server and input size.'}}
 }
 $('check').onclick=check

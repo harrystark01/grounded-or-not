@@ -120,7 +120,9 @@ Generated probes take individual supported claims, append an unrelated sentence 
 On a legacy Windows cp1252 console, default text output exits with code 2 and a misleading usage message if the output contains characters outside cp1252. Both `--json` and UTF-8 consoles work for these characters.
 
 ## Local UI
-Run `python -m grounded serve` and open http://127.0.0.1:8765/. The server accepts JSON requests up to 100000 bytes. For the optional screenshot check, use Chrome and Python Playwright with `python docs/browser.py`. The check exercises three viewport/theme combinations and captures console errors. Full accessibility conformance has not been audited.
+Run `python -m grounded serve` and open http://127.0.0.1:8765/. The server accepts JSON requests up to 100000 bytes. For the optional screenshot check, use Chrome and Python Playwright with `python docs/browser.py`. The check exercises three viewport/theme combinations, keyboard filtering, evidence highlighting and sticky positioning on a 32-claim answer. It also captures console errors.
+
+In Results, select **All**, **Contradicted** or **Unsupported**. The score and counts always cover the full answer. When the summary scrolls out of view, the header keeps the score and contradiction count visible. Focus or hover a claim to highlight its evidence in the policy. Full accessibility conformance has not been audited.
 
 [Light](docs/light.png) · [Dark](docs/dark.png) · [Mobile](docs/mobile.png)
 
