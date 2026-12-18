@@ -1,18 +1,23 @@
 # Grounded or Not
-Checks individual answer claims against a policy and returns evidence, reasons and rule confidence.
+Checks individual answer claims against a policy and returns evidence, reasons and heuristic confidence values.
 ```sh
 python -m grounded check policy.txt answer.txt
 python -m grounded eval
 pytest
 ```
-| Held-out | Accuracy | Contradiction recall | Abstentions | False support |
+| Evaluation | Accuracy | Contradiction recall | Abstentions | False support |
 |---|---|---|---|---|
-| Token overlap | 17/38 (44.7%) | 0/12 (0.0%) | 0/38 (0.0%) | 9/32 (28.1%) |
-| Rules | 37/38 (97.4%) | 12/12 (100.0%) | 4/38 (10.5%) | 0/32 (0.0%) |
+| Held-out, token overlap | 17/38 (44.7%) | 0/12 (0.0%) | 0/38 (0.0%) | 9/32 (28.1%) |
+| Held-out, rules | 37/38 (97.4%) | 12/12 (100.0%) | 4/38 (10.5%) | 0/32 (0.0%) |
+| Adversarial, rules | 4/10 (40.0%) | 3/4 (75.0%) | 1/10 (10.0%) | 0/7 (0.0%) |
+
+**Missed contradiction.** The policy excludes water damage. The checker labeled “Damage from water is covered.” PARTIAL instead of CONTRADICTED.
+
+**Development scores are tuned and are not evidence of generalization.** The baseline cannot emit `CONTRADICTED` by construction. Confidence values are heuristic and uncalibrated.
 
 [Three examples](examples/) · [Entry function](grounded/aggregate.py) · [Judge](grounded/judge.py) · [Evaluator](grounded/evaluate.py) · [First run](docs/first.txt)
 
-**Adversarial accuracy was 4/10 (40.0%).** The same author wrote the rules and the examples. The held-out set shares templates and policies with development. The result measures narrow behavior on these fixtures.
+The same author wrote the rules and the examples. The held-out set shares templates and policies with development. The result measures narrow behavior on these fixtures.
 
 ## Core examples
 Python 3.10+ from the repository root. Only the tests need `python -m pip install pytest`.
@@ -46,7 +51,7 @@ git diff dcff9ad HEAD -- grounded ':!grounded/server.py'
 ```
 Expected blob 10938ec737bfa04656ba1a3839c42e6c51c8bfe6 and two empty diffs. [Freeze record](docs/freeze.txt)
 
-The evaluator pairs ordered verdicts by position and counts surplus or missing claims as errors. Matrix columns follow row order, A means UNCERTAIN and the dash means absent. Each abstention on a true contradiction is a miss. Abstentions use all predictions as denominator. False support uses non-supported gold claims. Macro F1 averages six classes, assigning zero to undefined classes. The one held-out error was “Gift cards may be refundable.” I labeled it uncertain. The policy explicitly excludes gift cards, so the predicted contradiction is also defensible.
+The evaluator pairs ordered verdicts by position and counts surplus or missing claims as errors. Matrix columns follow row order, A means UNCERTAIN and the dash means absent. Each abstention on a true contradiction is a miss. Abstentions use all predictions as denominator. False support uses non-supported gold claims. Macro F1 averages six classes, assigning zero to undefined classes. The one held-out error was “Gift cards may be refundable.” I labeled it uncertain. The gold label treats may as a hedge. The checker flags the polarity conflict.
 
 ## Where it gets it wrong
 The adversarial run caught 3/4 contradictions (75.0%). Six inputs fooled the rules.
