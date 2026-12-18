@@ -73,7 +73,7 @@ The remaining four probes passed. See [all inputs](cases/adversarial.json) and [
 
 Generated probes take individual supported claims, append an unrelated sentence and reverse that pair. This tests ordering with an independent distractor only. Number edits and negation edits use simple templates. Skipped edits are excluded. Independent replacement lists produced 5/5 in-map passes and 0/10 out-of-map passes across both splits. Some replacements change nuance. The evaluator prints every miss.
 
-**One thing I’d change** is clause-level entailment with a small local NLI model, evaluated on independently written policies with actor reversals. That adds model files and dependencies outside the current standard-library constraint.
+**One thing I?d change** is how the checker compares what a warranty covers. It found the right sentence, ?Water damage is excluded,? but labeled ?Damage from water is covered? as PARTIAL. The checker reads ?excluded? as ?not included? and never connects ?covered? to ?included.? I?d teach it to compare those terms in warranty clauses, then test it on new examples where the same words mean something else, such as ?Keep the device covered.?
 
 ## CLI and JSON contract v1
 `python -m grounded check policy.txt answer.txt --json` prints a single object. Use `-` for either file to read stdin. Exit 1 indicates any CONTRADICTED or UNSUPPORTED claim, 2 indicates usage or file errors, otherwise 0. A zero exit can include partial, uncertain or unrelated material.
