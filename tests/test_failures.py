@@ -2,7 +2,7 @@ import pytest
 from grounded.evaluate import cases, transformed, mutations
 
 
-@pytest.mark.parametrize("idx,pair", enumerate(cases("adversarial"), 1))
+@pytest.mark.parametrize("idx,pair", list(enumerate(cases("adversarial"), 1)))
 def test_probes(idx, pair, request):
     ref, row = pair
     if idx in (1, 3, 6, 8, 9, 10):
@@ -20,3 +20,4 @@ def test_hedge():
 @pytest.mark.xfail(strict=True, reason="outside vocabulary")
 def test_unknown(ref, kind, s, gold):
     assert transformed(ref, s) == gold
+

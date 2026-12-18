@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grounded or Not</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f2f2f7;--card:white;--ink:#17171c;--dim:#575762;--line:#d9d9e2;--link:#0055b7;--blue:#007aff}
+:root.dark{color-scheme:dark;--bg:#000;--card:#1c1c1e;--ink:#fafafa;--dim:#bdbdc8;--line:#45454b;--link:#83bfff}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,nav{max-width:1032px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(22px);padding-top:env(safe-area-inset-top)}
+nav,.line,summary,.flex{display:flex;align-items:center;gap:8px}
+nav,.line{justify-content:space-between}
+nav{height:56px;font-weight:600}
+nav b{opacity:0;transition:.2s}
+small,.sub{font-size:14px;color:var(--dim)}
+.logo{background:var(--blue);color:#071425;border-radius:10px;padding:2px 8px;font-size:20px}
+h1{font-size:clamp(32px,5vw,44px);letter-spacing:-1.6px;margin:8px 0 0;line-height:1.2}
+h2,label{font-size:18px;margin:0;font-weight:650}
+p{margin:8px 0 16px}
+button,summary{cursor:pointer;min-height:44px;color:inherit;font:inherit;font-weight:600}
+button{border:none;background:transparent;color:var(--link);padding:0 12px;border-radius:14px;transition:transform .16s}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.examples{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.examples button{background:var(--card);font-size:14px;border-radius:24px}
+.examples [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--blue)}
+.grid{display:grid;gap:16px}
+article,section{background:var(--card);border-radius:18px;padding:16px 20px;box-shadow:0 2px 6px #11112205}
+.pane{display:grid;margin-top:12px}
+textarea,.paint{grid-area:1/1;height:152px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;width:100%;font:16px/25px inherit;font-family:inherit;font-size:16px;line-height:25px;padding:0;border:0;margin:0;resize:none;background:none}
+textarea{color:transparent;caret-color:var(--ink);position:relative}
+.paint{pointer-events:none}
+mark,.pill{background:color-mix(in srgb,var(--tone) 19%,var(--card));color:var(--ink);border-radius:4px}
+mark.hot{background:color-mix(in srgb,var(--blue) 24%,var(--card));box-shadow:0 0 0 2px var(--blue)}
+u{text-decoration:underline 2px #ff3b30;text-underline-offset:3px}
+#check{background:var(--blue);color:#060e19;width:100%;margin:16px 0;height:52px;font-size:17px}
+#stats{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ring{border-radius:50%;padding:8px;background:conic-gradient(var(--blue) var(--n),var(--line) 0)}
+.ring b{display:grid;place-items:center;background:var(--card);border-radius:50%;width:72px;height:72px;font-size:21px}
+#counts{flex:1;display:flex;flex-wrap:wrap;gap:8px;min-width:160px}
+.pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;padding:5px 10px;border-radius:24px;font-weight:600}
+.warn{width:100%;padding:12px 16px;background:#b61c1c;color:white;border-radius:12px;font-weight:600}
+.tabs{display:flex;background:var(--line);border-radius:14px;padding:4px;margin:16px 0}
+.tabs button{flex:1;color:var(--ink);padding:0 4px;font-size:15px}
+.tabs [aria-pressed=true]{background:var(--card);border-radius:11px;box-shadow:0 1px 5px #0001}
+details+details{border-top:1px solid var(--line)}
+summary{padding:12px 0;list-style:none;flex-wrap:wrap}
+summary span:nth-child(2){flex:1;min-width:135px}
+summary:after{content:"⌄";color:var(--dim)}
+details[open] summary:after{transform:rotate(180deg)}
+details[open] .detail{animation:pop .32s cubic-bezier(.2,1.6,.4,1)}
+blockquote{margin:4px 0 12px;border-left:3px solid var(--blue);padding:6px 12px;background:var(--bg)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+main{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);border-radius:24px}
+#toast:not(:empty){padding:12px 24px}
+.busy{height:128px;background:linear-gradient(105deg,var(--card),var(--line),var(--card));background-size:200%;animation:shine 1s infinite}
+@keyframes shine{to{background-position:200%}}
+@keyframes pop{from{opacity:0;transform:translateY(-8px)}}
+@media(min-width:740px){.grid{grid-template-columns:1fr 1fr}article{min-width:0}#counts{justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header><nav><span class="flex"><span class="logo" aria-hidden="true">✓</span> Policy review</span><b id="mini">Grounded or Not</b><button id="theme">Dark mode</button></nav></header>
+<main><h1>Grounded or Not</h1><p class="sub">Compare each claim with the policy. All checks run locally.</p>
+<div class="examples" id="samples"></div><div class="grid" id="inputs"></div>
+<button id="check">Check answer</button>
+<div id="output" hidden><section id="stats"></section><div class="tabs" id="tabs"></div><section id="list"></section></div>
+<div id="live" role="status"></div></main><div role="status" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id)
+function add(parent,tag,text='',cls=''){
+ const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el
+}
+const media=matchMedia('(prefers-color-scheme: dark)')
+function theme(dark){document.documentElement.classList.toggle('dark',dark);$('theme').textContent=dark?'Light mode':'Dark mode'}
+theme(media.matches);media.onchange=e=>theme(e.matches)
+$('theme').onclick=()=>theme(!document.documentElement.classList.contains('dark'))
+onscroll=()=>$('mini').style.opacity=scrollY>100&&innerWidth>540?1:0
+const examples=[
+ ['Returns','Returns are allowed within 30 days if unused.\nRefunds take 5-7 business days.\nGift cards are not refundable.\nReceipts are required.','Refunds take 5-7 business days. Gift cards are refundable. Returns are allowed within 30 days.'],
+ ['Shipping','Delivery takes 3 days. Tracking is included. Express shipping costs $12.','Delivery takes 5 days. Tracking is included.'],
+ ['Membership','Trials last two weeks. Members may cancel online.','Trials last 14 days. Members earn points.']]
+const colors={SUPPORTED:['✓','#34c759'],PARTIAL:['◐','#ff9500'],CONTRADICTED:['×','#ff3b30'],UNSUPPORTED:['!','#ffcc00'],OFF_TOPIC:['–','#8e8e93'],UNCERTAIN:['?','#8e8e93']}
+const ids=['policy','answer']
+let data,version=0,tab=0
+function invalidate(){
+ version++;data=null;$('output').hidden=true;$('live').textContent=''
+ for(const b of $('samples').children)b.ariaPressed='false'
+ paint()
+}
+for(const id of ids){
+ const card=add($('inputs'),'article'),line=add(card,'div','','line')
+ add(line,'label',id==='policy'?'Reference policy':'AI answer').htmlFor=id
+ add(line,'small').id=id+'Count'
+ const pane=add(card,'div','','pane'),layer=add(pane,'div','','paint')
+ layer.id=id+'Paint';layer.ariaHidden='true'
+ const input=add(pane,'textarea');input.id=id;input.spellcheck=false;input.oninput=invalidate
+ input.onscroll=()=>layer.scrollTop=input.scrollTop
+}
+function highlight(el,s){
+ for(const part of s.split(/(\$?\d+(?:-\d+)?%?|\b(?:not|no|never|nonrefundable|excluded)\b)/gi).entries())
+ add(el,part[0]%2?'u':'span',part[1])
+}
+function paint(active){
+ for(const id of ids){
+ const input=$(id),layer=$(id+'Paint'),s=Array.from(input.value)
+ $(id+'Count').textContent=s.length+' characters';layer.replaceChildren()
+ let last=0
+ for(const r of (id==='answer'?data?.claims||[]:active?.evidence_span?[active]:[])){
+ const [a,b]=id==='policy'?r.evidence_span:r.span
+ layer.append(s.slice(last,a).join(''))
+ const m=add(layer,'mark','',active===r?'hot':'');m.style.setProperty('--tone',colors[r.verdict][1])
+ const t=s.slice(a,b).join('')
+ if(r.verdict==='CONTRADICTED')highlight(m,t);else m.textContent=t
+ last=b
+ }
+ layer.append(s.slice(last).join('')+'\n');layer.scrollTop=input.scrollTop
+ const hot=layer.querySelector('.hot')
+ if(hot)input.scrollTop+=hot.getBoundingClientRect().top-layer.getBoundingClientRect().top-40
+ }
+}
+function pill(el,v,n=''){
+ const [icon,color]=colors[v]
+ add(el,'span',icon+' '+v[0]+v.slice(1).toLowerCase().replace('_',' ')+n,'pill').style.setProperty('--tone',color)
+}
+function facts(f){return f?f.quantities.map(q=>q.slice(1).join(' ').trim()).concat(f.negative.map(x=>'not '+x),f.modes,f.condition).filter(Boolean).join(', ')||f.terms.join(' '):'No match'}
+function show(){
+ const list=$('list');list.replaceChildren()
+ Array.from($('tabs').children).forEach((b,i)=>b.ariaPressed=String(i===tab))
+ if(tab===2){
+ const json=JSON.stringify(data,null,2)
+ add(list,'button','Copy JSON').onclick=async()=>{
+ try{await navigator.clipboard.writeText(json);$('toast').textContent='JSON copied'}catch{$('toast').textContent='Clipboard unavailable'}
+ setTimeout(()=>$('toast').textContent='',2000)}
+ add(list,'pre',json);return
+ }
+ if(tab===1){
+ if(!data.omissions.length)add(list,'p','No untouched hard facts found.')
+ for(const o of data.omissions)add(list,'blockquote',o.text)
+ return
+ }
+ if(!data.claims.length)add(list,'p','No claims detected.')
+ for(const r of data.claims){
+ const row=add(list,'details'),head=add(row,'summary')
+ pill(head,r.verdict);add(head,'span',r.claim)
+ const body=add(row,'div','','detail')
+ add(body,'small','Policy evidence');highlight(add(body,'blockquote'),r.evidence||'No matching text')
+ add(body,'p',r.reason+' · Rule confidence '+r.confidence)
+ add(body,'div','Policy: '+facts(r.facts.policy),'sub')
+ add(body,'p','Answer: '+facts(r.facts.answer),'sub')
+ row.onmouseenter=head.onfocus=()=>paint(r);row.onmouseleave=head.onblur=()=>paint()
+ }
+}
+for(const [i,t] of ['Results','Omissions','JSON'].entries())add($('tabs'),'button',t).onclick=()=>{tab=i;show()}
+async function check(){
+ const token=++version,stats=$('stats');$('output').hidden=false;stats.replaceChildren();stats.className='busy';$('list').replaceChildren();$('tabs').style.visibility='hidden'
+ try{
+ const response=await fetch('/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({policy:$('policy').value,answer:$('answer').value})})
+ if(!response.ok)throw Error()
+ const result=await response.json();if(token!==version)return
+ data=result;stats.className='';$('tabs').style.visibility='visible'
+ const ring=add(stats,'div','','ring');ring.style.setProperty('--n',(data.score||0)*100+'%')
+ add(ring,'b',data.score===null?'—':Math.round(data.score*100)+'%')
+ const title=add(stats,'div');add(title,'h2','Grounded score');add(title,'small',data.claims.length+' claims reviewed')
+ const counts=add(stats,'div');counts.id='counts'
+ for(const [v,n] of Object.entries(data.counts))if(n)pill(counts,v,' · '+n)
+ if(data.unsafe)add(stats,'div','Review required — the answer contradicts the policy.','warn')
+ $('live').textContent=stats.innerText;$('live').style.cssText='position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden'
+ tab=0;show();paint()
+ }catch{if(token===version){$('output').hidden=true;$('live').style.cssText='';$('live').textContent='Check failed. Verify the local server and input size.'}}
+}
+$('check').onclick=check
+for(const [title,p,a] of examples){
+ const b=add($('samples'),'button',title)
+ b.onclick=()=>{$('policy').value=p;$('answer').value=a;invalidate();b.ariaPressed='true';check()}
+}
+$('samples').firstChild.click()
+</script></html>
