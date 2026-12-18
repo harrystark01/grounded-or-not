@@ -1,0 +1,6 @@
+Delivery takes 3 days.
+Express shipping costs $12.
+Tracking is included.
+Pickup is available unless damaged.
+Parcels must weigh at least 2 kg.
+Shipping is sometimes delayed.

@@ -1,0 +1,284 @@
+[
+  {
+    "policy": "refunds",
+    "answer": "Refunds take 5-7 business days.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Gift cards are not refundable.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Returns are allowed within thirty days if unused.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Processing costs $15.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Gift cards are refundable.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Exchanges are free.",
+    "gold": [
+      "PARTIAL"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Receipts are required immediately.",
+    "gold": [
+      "PARTIAL"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Refunds include postage.",
+    "gold": [
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Apples grow on trees.",
+    "gold": [
+      "OFF_TOPIC"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Refunds might take 5-7 business days.",
+    "gold": [
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Trials last 14 days.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Renewal is automatic.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Members must cancel online.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Students receive a 20% discount.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Members may cancel online instantly.",
+    "gold": [
+      "PARTIAL"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Renewal includes insurance.",
+    "gold": [
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Trains run late.",
+    "gold": [
+      "OFF_TOPIC"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Renewal is probably automatic.",
+    "gold": [
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Trials last 14 business days.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Members may cancel online and trials last two weeks.",
+    "gold": [
+      "SUPPORTED",
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Tracking is included.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Delivery takes three days.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Tracking is excluded.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Shipping is always delayed.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Parcels must weigh at least 4 kg.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Pickup is available.",
+    "gold": [
+      "PARTIAL"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Delivery requires signatures.",
+    "gold": [
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Birds migrate south.",
+    "gold": [
+      "OFF_TOPIC"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Tracking might be included.",
+    "gold": [
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Express shipping costs $12.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Coverage lasts two years.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Owners must register online.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Water damage is included.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Batteries are covered for up to 60 days.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Repairs are free.",
+    "gold": [
+      "PARTIAL"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Repairs require photographs.",
+    "gold": [
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Music improves sleep.",
+    "gold": [
+      "OFF_TOPIC"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Replacement seems available.",
+    "gold": [
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Repairs are free if registered.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Replacement is available. Coverage lasts 4 years.",
+    "gold": [
+      "SUPPORTED",
+      "CONTRADICTED"
+    ]
+  }
+]

@@ -1,0 +1,262 @@
+[
+  {
+    "policy": "refunds",
+    "answer": "Refunds take 5-9 business days.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Receipts are not required.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Returns are allowed within 60 days if unused.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Processing costs $10.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Reimbursements take 5-7 business days.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Returns are allowed within 30 days.",
+    "gold": [
+      "PARTIAL"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Exchanges require packaging.",
+    "gold": [
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Coffee tastes bitter.",
+    "gold": [
+      "OFF_TOPIC"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Gift cards may be refundable.",
+    "gold": [
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Trials last three weeks.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Annual plans are refundable.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Accounts can pause for 30 weeks.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Students receive a 15% discount.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Students receive a 15% discount forever.",
+    "gold": [
+      "PARTIAL"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Accounts support family sharing.",
+    "gold": [
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Saturn has rings.",
+    "gold": [
+      "OFF_TOPIC"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Trials might last two weeks.",
+    "gold": [
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Express shipping costs $10.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Delivery takes 3 weeks.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Pickup is unavailable unless damaged.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Parcels must weigh at least two kg.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Tracking is included worldwide.",
+    "gold": [
+      "PARTIAL"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Tracking supports SMS.",
+    "gold": [
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "The moon orbits Earth.",
+    "gold": [
+      "OFF_TOPIC"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Shipping is possibly delayed.",
+    "gold": [
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Owners may register online.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Coverage lasts one year.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Batteries are covered for up to 90 days.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Replacement is available internationally.",
+    "gold": [
+      "PARTIAL"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Coverage includes theft.",
+    "gold": [
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Penguins swim.",
+    "gold": [
+      "OFF_TOPIC"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Repairs might be free if registered.",
+    "gold": [
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Exchanges are free for everyone.",
+    "gold": [
+      "PARTIAL"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Members earn points.",
+    "gold": [
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Mars is red.",
+    "gold": [
+      "OFF_TOPIC"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Owners probably must register online.",
+    "gold": [
+      "UNCERTAIN"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Delivery takes 3 days but tracking is not included.",
+    "gold": [
+      "SUPPORTED",
+      "CONTRADICTED"
+    ]
+  }
+]
