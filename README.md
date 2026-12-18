@@ -8,9 +8,11 @@ pytest
 ```
 | Evaluation | Accuracy | Contradiction recall | Abstentions | False support |
 |---|---|---|---|---|
-| Held-out, token overlap | 17/38 (44.7%) | 0/12 (0.0%) | 0/38 (0.0%) | 9/32 (28.1%) |
-| Held-out, rules | 37/38 (97.4%) | 12/12 (100.0%) | 4/38 (10.5%) | 0/32 (0.0%) |
+| Held-out, token overlap | 17/38 (44.7%) [30.1%, 60.3%] | 0/12 (0.0%) [0.0%, 24.2%] | 0/38 (0.0%) [0.0%, 9.2%] | 9/32 (28.1%) [15.6%, 45.4%] |
+| Held-out, rules | 37/38 (97.4%) [86.5%, 99.5%] | 12/12 (100.0%) [75.8%, 100.0%] | 4/38 (10.5%) [4.2%, 24.1%] | 0/32 (0.0%) [0.0%, 10.7%] |
 | Adversarial, rules | 4/10 (40.0%) | 3/4 (75.0%) | 1/10 (10.0%) | 0/7 (0.0%) |
+
+Brackets show 95% Wilson intervals for the held-out proportions. With only 12 contradictions, even 12/12 leaves a lower bound of 75.8%. These intervals assume independent trials. Shared policies and repeated wording limit that assumption, and the intervals cannot account for author bias. Run `python tools/intervals.py` to reproduce them.
 
 **Missed contradiction.** The policy excludes water damage. The checker labeled “Damage from water is covered.” PARTIAL instead of CONTRADICTED.
 
@@ -21,6 +23,8 @@ pytest
 Each case pairs a policy with an answer that can contain multiple claims. Development has 40 cases (42 claims) and held-out has 37 cases (38 claims). The table scores individual claims.
 
 The same author wrote the rules and the examples. The held-out set shares templates and policies with development. The result measures narrow behavior on these fixtures.
+
+**External evaluation pending.** The [scoring protocol](docs/external.md) separates independently written refund and baggage claims from these results. No external labels or scores are available yet.
 
 ## Core examples
 Python 3.10+ from the repository root. Only the tests need `python -m pip install pytest`.
@@ -54,6 +58,8 @@ git diff dcff9ad HEAD -- grounded ':!grounded/server.py'
 ```
 Expected blob 10938ec737bfa04656ba1a3839c42e6c51c8bfe6 and two empty diffs. [Freeze record](docs/freeze.txt)
 
+Run `python tools/check_freeze.py` in a full clone. CI checks the held-out blob and engine diff on Python 3.10 and 3.12, then compares the complete evaluation to [the first report](docs/first.txt) after normalizing line endings.
+
 The evaluator pairs ordered verdicts by position and counts surplus or missing claims as errors. Matrix columns follow row order, A means UNCERTAIN and the dash means absent. Each abstention on a true contradiction is a miss. Abstentions use all predictions as denominator. False support uses non-supported gold claims. Macro F1 averages six classes, assigning zero to undefined classes.
 
 The `UNCERTAIN` gold label for “Gift cards may be refundable” is debatable. “May” can signal uncertainty or suggest an exception to the policy’s explicit exclusion. I kept the label unchanged after evaluation to preserve the original held-out score.
@@ -71,6 +77,20 @@ The adversarial run caught 3/4 contradictions (75.0%). Six inputs fooled the rul
 | Online services may cancel members. | Unsupported → partial | Lost actor and object |
 
 The remaining four probes passed. See [all inputs](cases/adversarial.json) and [strict expected failures](known_failures.md). Run `pytest -rx`. The 17 xfails comprise those six, one held-out hedge and ten unseen substitutions.
+
+### Why the 17 expected failures occur
+
+Each [expected failure](known_failures.md) appears once under its primary cause. The IDs match `pytest -rx`.
+
+| Cause | Count | IDs | What went wrong |
+|---|---:|---|---|
+| Vocabulary gaps | 11 | A01, D01 through D07, H01-S through H03-S | The refund paraphrase and ten substitutions lost a necessary term match. |
+| Actor and object | 1 | A10 | The checker lost who could cancel whom. |
+| Scope | 1 | A08 | The delivery time matched, but the policy never established delivery to Mars. |
+| Condition | 1 | A09 | Adding “already” changed the literal condition string. |
+| Unmapped antonyms | 1 | A06 | The checker missed the conflict between “covered” and “excluded.” |
+| Time unit | 1 | A03 | The checker could not convert a fortnight to 14 days. |
+| Hedge | 1 | H09 | The checker treated “may” as a permission while the label treated it as uncertainty. |
 
 Generated probes take individual supported claims, append an unrelated sentence and reverse that pair. This tests ordering with an independent distractor only. Number edits and negation edits use simple templates. Skipped edits are excluded. Independent replacement lists produced 5/5 in-map passes and 0/10 out-of-map passes across both splits. Some replacements change nuance. The evaluator prints every miss.
 
@@ -98,7 +118,7 @@ Run `python -m grounded serve` and open http://127.0.0.1:8765/. The server accep
 I used Claude to draft the brief and review the output. Codex proposed a staged build. I pushed back on sample size, abstention scoring, baseline integrity, circular synonym tests and evidence for the freeze. I required at least five gold claims per verdict, at least ten contradictions, raw denominators and a separate adversarial report. Codex generated the code, fixtures, tests and documentation and ran the checks.
 
 ## Verification
-The transcript below comes from a fresh GitHub clone of [`273b5b1`](https://github.com/harrystark01/grounded-or-not/commit/273b5b1fbaf5f5a6240114eba80777a14f4eae10) using Python 3.11.15. That hash identifies the revision I tested before adding the transcript to the README. Each command’s exit code follows its output.
+The transcript below comes from a fresh GitHub clone of [`273b5b1`](https://github.com/harrystark01/grounded-or-not/commit/273b5b1fbaf5f5a6240114eba80777a14f4eae10) using Python 3.11.15. That hash identifies the original transcript revision. Each command’s exit code follows its output.
 
 [Compare the tested revision with the current branch](https://github.com/harrystark01/grounded-or-not/compare/273b5b1...main) or [see the latest CI runs on `main`](https://github.com/harrystark01/grounded-or-not/actions/workflows/ci.yml?query=branch%3Amain).
 
