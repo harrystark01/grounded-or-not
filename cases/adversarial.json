@@ -1,0 +1,72 @@
+[
+  {
+    "policy": "refunds",
+    "answer": "Money is sent back in five to seven working days.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Gift cards are never nonrefundable.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Trials last a fortnight.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Students receive a 50% discount.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "refunds",
+    "answer": "Returns are allowed within 30 days.",
+    "gold": [
+      "PARTIAL"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Damage from water is covered.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Express shipping costs $120.",
+    "gold": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "policy": "shipping",
+    "answer": "Delivery takes 3 days on Mars.",
+    "gold": [
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "policy": "warranty",
+    "answer": "Repairs are free if already registered.",
+    "gold": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "policy": "subscriptions",
+    "answer": "Online services may cancel members.",
+    "gold": [
+      "UNSUPPORTED"
+    ]
+  }
+]
