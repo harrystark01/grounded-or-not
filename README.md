@@ -74,7 +74,7 @@ The remaining four probes passed. See [all inputs](cases/adversarial.json) and [
 
 Generated probes take individual supported claims, append an unrelated sentence and reverse that pair. This tests ordering with an independent distractor only. Number edits and negation edits use simple templates. Skipped edits are excluded. Independent replacement lists produced 5/5 in-map passes and 0/10 out-of-map passes across both splits. Some replacements change nuance. The evaluator prints every miss.
 
-**One thing I?d change** is how the checker compares what a warranty covers. It found the right sentence, ?Water damage is excluded,? but labeled ?Damage from water is covered? as PARTIAL. The checker reads ?excluded? as ?not included? and never connects ?covered? to ?included.? I?d teach it to compare those terms in warranty clauses, then test it on new examples where the same words mean something else, such as ?Keep the device covered.?
+**One thing I’d change** is how the checker compares warranty terms. It found the right sentence, “Water damage is excluded,” but labeled “Damage from water is covered” as `PARTIAL`. The checker reads “excluded” as “not included” and misses the conflict because it treats “covered” and “included” as different terms. I’d make that comparison specific to warranty coverage and test it against other meanings, such as “Keep the device covered.”
 
 ## CLI and JSON contract v1
 `python -m grounded check policy.txt answer.txt --json` prints a single object. Use `-` for either file to read stdin. Exit 1 indicates any CONTRADICTED or UNSUPPORTED claim, 2 indicates usage or file errors, otherwise 0. A zero exit can include partial, uncertain or unrelated material.
@@ -98,7 +98,9 @@ Run `python -m grounded serve` and open http://127.0.0.1:8765/. The server accep
 I used Claude to draft the brief and review the output. Codex proposed a staged build. I pushed back on sample size, abstention scoring, baseline integrity, circular synonym tests and evidence for the freeze. I required at least five gold claims per verdict, at least ten contradictions, raw denominators and a separate adversarial report. Codex generated the code, fixtures, tests and documentation and ran the checks.
 
 ## Verification
-I cloned [the public repository](https://github.com/harrystark01/grounded-or-not) into an empty directory and ran all three commands at [`273b5b1`](https://github.com/harrystark01/grounded-or-not/commit/273b5b1fbaf5f5a6240114eba80777a14f4eae10) with Python 3.11.15. Each command’s exit code follows its output.
+The transcript below comes from a fresh GitHub clone of [`273b5b1`](https://github.com/harrystark01/grounded-or-not/commit/273b5b1fbaf5f5a6240114eba80777a14f4eae10) using Python 3.11.15. That hash identifies the revision I tested before adding the transcript to the README. Each command’s exit code follows its output.
+
+[Compare the tested revision with the current branch](https://github.com/harrystark01/grounded-or-not/compare/273b5b1...main) or [see the latest CI runs on `main`](https://github.com/harrystark01/grounded-or-not/actions/workflows/ci.yml?query=branch%3Amain).
 
 <details><summary>Raw output of all three commands</summary>
 
